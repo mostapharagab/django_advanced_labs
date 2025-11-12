@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 3 - Monitoring & Profiling Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+        }
+        .card p {
+            color: #666;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .card a {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s ease;
+        }
+        .card a:hover {
+            opacity: 0.9;
+        }
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 16px;
+            margin-bottom: 24px;
+            border-radius: 4px;
+        }
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+        .info-box p {
+            color: #555;
+            line-height: 1.6;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Lab 3: Monitoring & Profiling Dashboard</h1>
+        
+        <div class="info-box">
+            <h3>About This Lab</h3>
+            <p>This dashboard provides access to all monitoring and profiling tools configured in this Django project. Use these endpoints to analyze query performance, detect bottlenecks, and optimize your application.</p>
+        </div>
+
+        <div class="grid">
+            {% for endpoint in endpoints %}
+            <div class="card">
+                <h2>{{ endpoint.name }}</h2>
+                <p>{{ endpoint.description }}</p>
+                <a href="{{ endpoint.url }}" target="_blank">Open →</a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="info-box" style="margin-top: 40px;">
+            <h3>💡 Tips for Analysis</h3>
+            <p>
+                <strong>Django Debug Toolbar:</strong> Check the SQL panel for query count and execution time.<br>
+                <strong>Silk:</strong> View detailed profiling data, request/response analysis, and slowest queries.<br>
+                <strong>cProfile:</strong> Analyze Python function calls and execution time.<br>
+                <strong>Compare:</strong> Run unoptimized vs optimized endpoints and compare metrics.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
